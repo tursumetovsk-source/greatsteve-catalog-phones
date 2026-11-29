@@ -49,12 +49,35 @@ export const breadcrumb = (...items: Array<{ name: string; path: string }>) => (
   })),
 });
 
-export const repairServiceSchema = (name: string, path: string, description: string) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name,
-  url: `${SITE}${path}`,
-  description,
-  areaServed: BUSINESS.areaServed,
-  provider: { '@id': BUSINESS['@id'] },
-});
+// "от 75 000 ₸" → minPrice, "28 000 ₸ с работой" → price; "По запросу" / "Бесплатно" → no offer.
+const repairOffer = (repair: { name: string; price: string }) => {
+  const amount = repair.price.match(/\d[\d\s ]*\d|\d/);
+  if (!amount) return null;
+  const value = Number(amount[0].replace(/\D/g, ''));
+  const spec = /^от\s/i.test(repair.price) ? { minPrice: value } : { price: value };
+  return {
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: repair.name },
+    priceSpecification: { '@type': 'PriceSpecification', ...spec, priceCurrency: 'KZT' },
+  };
+};
+
+export const repairServiceSchema = (
+  name: string,
+  path: string,
+  description: string,
+  repairs: Array<{ name: string; price: string }> = [],
+) => {
+  const offers = repairs.map(repairOffer).filter(offer => offer !== null);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    serviceType: 'Ремонт телефонов',
+    url: `${SITE}${path}`,
+    description,
+    areaServed: BUSINESS.areaServed,
+    provider: { '@id': BUSINESS['@id'] },
+    ...(offers.length ? { hasOfferCatalog: { '@type': 'OfferCatalog', name, itemListElement: offers } } : {}),
+  };
+};

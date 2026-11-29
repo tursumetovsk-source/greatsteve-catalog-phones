@@ -28,7 +28,7 @@ export default function ModelRepairPage() {
   const schema = [
     BUSINESS,
     breadcrumb({ name: 'GreatSteve', path: '/' }, { name: 'Ремонт', path: '/remont' }, { name: `Ремонт ${data.name}`, path }),
-    repairServiceSchema(`Ремонт ${data.name} в Алматы`, path, summary),
+    repairServiceSchema(`Ремонт ${data.name} в Алматы`, path, summary, data.repairs),
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',

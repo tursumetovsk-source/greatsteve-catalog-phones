@@ -160,7 +160,7 @@ function modelRoute(m: ModelData): Route {
           acceptedAnswer: { '@type': 'Answer', text: item.a },
         })),
       },
-      repairServiceSchema(`Ремонт ${m.name} в Алматы`, routePath, summary),
+      repairServiceSchema(`Ремонт ${m.name} в Алматы`, routePath, summary, m.repairs),
     ],
   };
 }
@@ -195,6 +195,38 @@ function render(template: string, route: Route): string {
   return html;
 }
 
+// Plain-text summary for AI assistants (llmstxt.org), built from the same data as the pages.
+function llmsTxt(): string {
+  const modelLine = (m: ModelData) => {
+    const shown = m.repairs.filter(r => /экран|аккумулятор/i.test(r.name)).map(r => `${r.name[0].toLowerCase()}${r.name.slice(1)} — ${r.price}`);
+    return `- [Ремонт ${m.name}](${SITE}/remont/${m.slug}): ${shown.join('; ')}`;
+  };
+  return [
+    '# GreatSteve — ремонт телефонов в Алматы',
+    '',
+    `> Сервисный центр в Алматы с 2019 года: ремонт iPhone, Samsung и других смартфонов. ${BUSINESS.address.streetAddress}, ежедневно ${BUSINESS.openingHoursSpecification.opens}–${BUSINESS.openingHoursSpecification.closes}, ${BUSINESS.telephone}.`,
+    '',
+    'Цены «от» — ориентир для модели; итоговую цену, тип детали и гарантию согласуем до ремонта. Диагностика бесплатна при ремонте.',
+    '',
+    '## Основные страницы',
+    '',
+    `- [Цены на ремонт телефонов](${SITE}/remont): каталог моделей и частые вопросы`,
+    `- [Усиленные аккумуляторы JCID для iPhone 11–16](${SITE}${GSI_PATH}): ${gsiBatteryOffers.map(o => `iPhone ${o.series} — ${formatTenge(o.price)}`).join(', ')} с заменой, гарантия 6 месяцев`,
+    `- [О компании и адрес](${SITE}/company)`,
+    `- [Купить, продать или обменять телефон](${SITE}/tradein)`,
+    '',
+    '## Цены по моделям',
+    '',
+    ...allModels.map(modelLine),
+    '',
+    '## Контакты',
+    '',
+    `- Телефон и WhatsApp: ${BUSINESS.telephone}`,
+    ...BUSINESS.sameAs.map(url => `- ${url}`),
+    '',
+  ].join('\n');
+}
+
 export function prerenderSeo(): Plugin {
   return {
     name: 'prerender-seo',
@@ -217,6 +249,7 @@ export function prerenderSeo(): Plugin {
       }
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(route => `  <url><loc>${SITE}${route.path}</loc>${route.lastmod ? `<lastmod>${route.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap, 'utf-8');
+      fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt(), 'utf-8');
       // eslint-disable-next-line no-console
       console.log(`[prerender-seo] сгенерировано ${routes.length} статичных HTML-роутов`);
     },

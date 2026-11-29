@@ -51,8 +51,8 @@ const SCHEMA = {
       priceRange: '₸₸',
       sameAs: [
         'https://maps.app.goo.gl/Utn9cuXYm2JBEHfg7',
-        'https://go.2gis.com/BrzTD',
-        'https://yandex.kz/maps/-/CPgzmULh',
+        'https://2gis.kz/almaty/firm/70000001040518505',
+        'https://yandex.kz/maps/ru/org/greatsteve/5393916179/',
         'https://www.instagram.com/greatstevekz/',
         'https://www.tiktok.com/@greatstevekz02',
         'https://www.threads.com/@greatstevekz',

@@ -167,3 +167,26 @@ test('iPhone repairs start at iPhone 8, with customer-supplied parts required fo
   }
   assert.match(pages.get('/remont/iphone-xr'), /Замена экрана \(дисплея\) — от 16 000 ₸/);
 });
+
+test('model service schema lists visible repair prices as KZT offers', () => {
+  const html = pages.get('/remont/iphone-17-pro-max');
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json" data-seo-page="[^"]*">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+  const offers = schemas.find(schema => schema['@type'] === 'Service').hasOfferCatalog.itemListElement;
+  const screen = offers.find(offer => offer.itemOffered.name === 'Замена экрана (дисплея)');
+  assert.deepEqual(screen.priceSpecification, { '@type': 'PriceSpecification', minPrice: 75000, priceCurrency: 'KZT' });
+  assert.ok(!offers.some(offer => offer.itemOffered.name === 'Диагностика'), 'free diagnostics has no price offer');
+  for (const offer of offers) {
+    assert.ok(html.includes(`<li>${offer.itemOffered.name} — `), offer.itemOffered.name);
+  }
+});
+
+test('llms.txt summarises contacts and links every model page from the sitemap', () => {
+  const llms = readFileSync(new URL('../dist/llms.txt', import.meta.url), 'utf8');
+  assert.match(llms, /^# GreatSteve/);
+  assert.match(llms, /Гоголя 75\/1/);
+  assert.match(llms, /\+77775181111/);
+  for (const path of paths.filter(path => /^\/remont\/(?:iphone|samsung)-/.test(path))) {
+    assert.ok(llms.includes(`(https://greatsteve.kz${path})`), path);
+  }
+  assert.match(llms, /Ремонт iPhone 17 Pro Max\]\([^)]+\): замена экрана \(дисплея\) — от 75 000 ₸/);
+});
