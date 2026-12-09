@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Clock, MapPin, Minus, Phone, Plus } from 'luci
 import type { ModelData } from '../data/repairModels';
 import { repairGuideFaq } from '../data/repairGuide';
 
-export default function RepairGuide({ models }: { models: Pick<ModelData, 'slug' | 'name' | 'repairs'>[] }) {
+export default function RepairGuide({ models, catalogHref = '#devices' }: { models: Pick<ModelData, 'slug' | 'name' | 'repairs'>[], catalogHref?: string }) {
   return (
     <section id="repair-guide" aria-labelledby="repair-guide-title" className="scroll-mt-24 bg-white px-5 py-16 text-[#1d1d1f] md:scroll-mt-28 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
@@ -27,7 +27,7 @@ export default function RepairGuide({ models }: { models: Pick<ModelData, 'slug'
           })}
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-gray-600">Цены «от» — ориентир для указанной модели. Итог зависит от диагностики и выбранной детали. В цену аккумуляторов JCID включена работа; гарантия на них — 6 месяцев. Наличие подтвердим перед визитом.</p>
-        <a href="#devices" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1d1d1f] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#3d3d40] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071e3]">Все модели и цены <ArrowDown size={16} aria-hidden="true" className="rotate-180" /></a>
+        <a href={catalogHref} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1d1d1f] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#3d3d40] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071e3]">Все модели и цены <ArrowDown size={16} aria-hidden="true" className={catalogHref === '#devices' ? 'rotate-180' : undefined} /></a>
       </div>
 
       <div id="repair-faq" className="mx-auto mt-14 grid max-w-[88rem] scroll-mt-24 items-stretch gap-x-6 gap-y-5 rounded-[2rem] bg-[#f5f5f7] p-4 sm:p-7 md:mt-20 md:scroll-mt-28 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)] lg:p-8 xl:grid-cols-[minmax(0,2.15fr)_minmax(22rem,1fr)] xl:gap-x-9 xl:p-10">

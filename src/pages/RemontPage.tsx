@@ -4,7 +4,7 @@ import HeroSection from '../components/HeroSection';
 import GsiBatteryBanner from '../components/GsiBatteryBanner';
 import DeviceRepairSection from '../components/DeviceRepairSection';
 import RepairGuide from '../components/RepairGuide';
-import { repairGuideFaqSchema } from '../data/repairGuide';
+import { REPAIR_CATALOG_DESCRIPTION, repairGuideFaqSchema } from '../data/repairGuide';
 import { BUSINESS, breadcrumb } from '../data/repairSchema';
 import { REPAIR_TIMES } from '../data/repairTimes';
 import UseCasesSection from '../components/UseCasesSection';
@@ -83,7 +83,7 @@ export default function RemontPage() {
     <div className="flex flex-col bg-[#F5F5F5] min-h-screen text-black">
       <SEOHead
         title="Цены на ремонт телефонов в Алматы | GreatSteve"
-        description="Ремонт телефонов в Алматы. Усиленные аккумуляторы JCID для iPhone 11–16 от 12 000 ₸ с заменой и гарантией 6 месяцев. Гоголя 75/1."
+        description={REPAIR_CATALOG_DESCRIPTION}
         keywords="ремонт iPhone Алматы, замена экрана iPhone, замена батареи iPhone, ремонт MacBook Алматы, ремонт Samsung Алматы, ремонт iPad Алматы, бесплатная диагностика телефона"
         canonical="/remont"
         ogImage="/main/serivice1.jpg"

@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import RepairGuide from './src/components/RepairGuide';
 import RepairModelDirectory from './src/components/RepairModelDirectory';
-import { featuredRepairSlugs, repairGuideFaqSchema } from './src/data/repairGuide';
+import { REPAIR_CATALOG_CTA, REPAIR_CATALOG_DESCRIPTION, featuredRepairSlugs, repairGuideFaqSchema } from './src/data/repairGuide';
 import { allModels, type ModelData } from './src/data/repairModels';
 import { modelRepairContent } from './src/data/modelRepairContent';
 import { repairModelImage } from './src/data/repairModelImage';
@@ -82,15 +82,15 @@ const STATIC_ROUTES: Route[] = [
   },
   {
     path: '/remont',
-    lastmod: '2026-11-24',
+    lastmod: '2026-12-09',
     title: 'Цены на ремонт телефонов в Алматы | GreatSteve',
-    description: 'Ремонт телефонов в Алматы. Усиленные аккумуляторы JCID для iPhone 11–16 от 12 000 ₸ с заменой и гарантией 6 месяцев. Гоголя 75/1.',
+    description: REPAIR_CATALOG_DESCRIPTION,
     keywords: 'цены ремонт телефонов Алматы, ремонт iPhone Алматы, замена экрана iPhone, ремонт Samsung Алматы, бесплатная диагностика телефона',
     ogImage: '/main/serivice1.jpg',
     content: pageShell(
       'Цены на ремонт телефонов в Алматы',
       'Ремонтируем iPhone, Samsung и другие телефоны: меняем экраны, аккумуляторы, камеры и разъёмы, восстанавливаем устройства после воды и падения.',
-      `<section><h2>Усиленные аккумуляторы JCID по акции</h2><p><a href="${GSI_PATH}">iPhone 11–16: от 12 000 ₸ с заменой, гарантия 6 месяцев</a>. Перед визитом подтвердим наличие и время. Диагностика бесплатна при ремонте. Условия гарантии на другие работы согласуем при оформлении заказа.</p></section>${renderToStaticMarkup(createElement(RepairGuide, { models: repairGuideModels }))}${renderToStaticMarkup(createElement(RepairModelDirectory))}`,
+      `<p><a href="#repair-models">${REPAIR_CATALOG_CTA}</a></p><section><h2>Усиленные аккумуляторы JCID по акции</h2><p><a href="${GSI_PATH}">iPhone 11–16: от 12 000 ₸ с заменой, гарантия 6 месяцев</a>. Перед визитом подтвердим наличие и время. Диагностика бесплатна при ремонте. Условия гарантии на другие работы согласуем при оформлении заказа.</p></section>${renderToStaticMarkup(createElement(RepairGuide, { models: repairGuideModels, catalogHref: '#repair-models' }))}${renderToStaticMarkup(createElement(RepairModelDirectory))}`,
     ),
     schema: [BUSINESS, breadcrumb({ name: 'GreatSteve', path: '/' }, { name: 'Ремонт', path: '/remont' }), repairGuideFaqSchema],
   },
@@ -134,7 +134,7 @@ function modelRoute(m: ModelData): Route {
 
   return {
     path: routePath,
-    lastmod: '2026-11-24',
+    lastmod: m.slug === 'iphone-15-pro-max' ? '2026-12-09' : '2026-11-24',
     title,
     description,
     ogImage: modelImage,

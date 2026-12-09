@@ -13,9 +13,10 @@ test('sitemap contains every canonical HTML page once, never redirected legacy U
   assert.equal(rearCoverPages.length, 69);
   for (const [path, html] of rearCoverPages) {
     assert.match(html, /<li>Замена задней крышки — [^<]+, от 3 часов<\/li>/, path);
-    assert.ok(sitemap.includes(`<loc>https://greatsteve.kz${path}</loc><lastmod>2026-11-24</lastmod>`), path);
+    const lastmod = path === '/remont/iphone-15-pro-max' ? '2026-12-09' : '2026-11-24';
+    assert.ok(sitemap.includes(`<loc>https://greatsteve.kz${path}</loc><lastmod>${lastmod}</lastmod>`), path);
   }
-  assert.ok(sitemap.includes('<loc>https://greatsteve.kz/remont</loc><lastmod>2026-11-24</lastmod>'));
+  assert.ok(sitemap.includes('<loc>https://greatsteve.kz/remont</loc><lastmod>2026-12-09</lastmod>'));
   assert.doesNotMatch(sitemap, /\/uslugi|\/services\/|\/shop|\/trade<|\?a=/);
   for (const [path, html] of pages) {
     assert.equal((html.match(/<title>/g) ?? []).length, 1, path);
@@ -61,11 +62,20 @@ test('repair page answer schema is backed by visible guide content and existing 
   assert.match(repair, /href="\/remont\/iphone-15-pro-max"/);
   assert.match(repair, /href="\/remont\/iphone-17-pro-max"/);
   assert.match(repair, /href="\/remont\/samsung-s25-ultra"/);
+  assert.match(repair, /<meta name="description" content="Цены на ремонт iPhone, Samsung и Xiaomi в Алматы по моделям\. Замена экрана, аккумулятора, камеры и разъёма зарядки\./);
+  assert.match(repair, /<a href="#repair-models">Выбрать модель и посмотреть цены<\/a>/);
+  assert.match(repair, /id="repair-models"/);
+  assert.doesNotMatch(repair, /href="#devices"/);
 });
 
 test('priority service pages show current offers and provide WhatsApp booking without JavaScript', () => {
   const battery = pages.get('/remont/iphone-15-pro-max');
-  assert.match(battery, /Замена усиленного аккумулятора JCID — 28[\x20\u00a0]000 ₸ с работой\. Гарантия 6 месяцев\./);
+  assert.match(battery, /<p[^>]*>Замена усиленного аккумулятора JCID — 28[\x20\u00a0]000 ₸ с работой\. Замена за 1 час\. Гарантия 6 месяцев\.<\/p>/);
+  assert.match(battery, /<meta name="description" content="[^"]+Замена за 1 час\./);
+  const overheating = /<h3>Можно ли починить перегревающийся iPhone 15 Pro Max\?<\/h3><p>([^<]+)<\/p>/.exec(battery)?.[1];
+  assert.match(overheating ?? '', /принесите его на диагностику/);
+  assert.doesNotMatch(overheating, /JCID|28[\x20\u00a0]000/);
+  assert.ok(battery.includes(`"acceptedAnswer":{"@type":"Answer","text":${JSON.stringify(overheating)}}`));
   const display = pages.get('/remont/iphone-17-pro-max');
   assert.match(display, /Замена экрана — от 75 000 ₸, 1–2 часа при наличии детали/);
   for (const html of [battery, display]) {
@@ -124,7 +134,7 @@ test('normal repair UI uses the existing model selector without a duplicate dire
   assert.match(source, /<DeviceRepairSection \/>/);
   assert.doesNotMatch(source, /RepairModelDirectory/);
   const guide = readFileSync(new URL('../src/components/RepairGuide.tsx', import.meta.url), 'utf8');
-  assert.match(guide, /href="#devices"/);
+  assert.match(guide, /catalogHref = '#devices'/);
   const selector = readFileSync(new URL('../src/components/DeviceRepairSection.tsx', import.meta.url), 'utf8');
   assert.match(selector, /label: 'Galaxy S22', prefix: 'samsung-s22'/);
   assert.match(selector, /label: 'Galaxy S21', prefix: 'samsung-s21'/);

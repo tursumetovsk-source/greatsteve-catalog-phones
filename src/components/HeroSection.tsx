@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { ArrowDown, MessageCircle } from 'lucide-react';
+import { REPAIR_CATALOG_CTA } from '../data/repairGuide';
 
 const HERO_BRANDS = [
   { name: 'iPhone', style: { fontFamily: 'Georgia, serif', fontWeight: 700, letterSpacing: '-0.02em', fontSize: '15px' } },
@@ -50,23 +51,23 @@ export default function HeroSection() {
             Ремонт iPhone,<br />MacBook и Android<br />в Алматы
           </h1>
           <p className="text-white/80 text-sm sm:text-base md:text-lg max-w-sm mb-8 md:mb-10 leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Подтвердим наличие деталей и согласуем стоимость до ремонта. На усиленные аккумуляторы JCID — гарантия 6 месяцев.
+            Цены на замену экрана, аккумулятора, камеры и разъёма зарядки. Выберите модель, чтобы узнать стоимость и сроки.
           </p>
           <div className="flex items-center gap-3 flex-wrap">
+            <a
+              href="#devices"
+              className="inline-flex min-h-12 max-w-full items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#1d1d1f] transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {REPAIR_CATALOG_CTA} <ArrowDown size={16} aria-hidden="true" className="shrink-0" />
+            </a>
             <a
               href="https://wa.me/77775181111?text=Здравствуйте%20пишу%20вам%20с%20сайта"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 liquid-glass text-white px-7 py-3.5 rounded-full font-medium text-sm hover:bg-white/10 transition-colors duration-200 w-max"
+              className="inline-flex min-h-12 w-max items-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <MessageCircle className="w-5 h-5" />
               WhatsApp
-            </a>
-            <a
-              href="#devices"
-              className="inline-flex items-center gap-2 text-white/80 px-7 py-3.5 rounded-full font-medium text-sm border border-white/30 hover:bg-white/10 hover:text-white hover:border-white/60 transition-all duration-200 w-max"
-            >
-              Выберите модель
             </a>
           </div>
         </div>
