@@ -95,39 +95,35 @@ body {
 }
 
 .action-card::after {
+  --snow-color: #fff;
+  --snow-step: 156px;
   content: "";
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--snow-step)) 0 0;
   z-index: 3;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 7px 13px, #fff 1px, transparent 1.8px),
-    radial-gradient(circle at 29px 21px, #fff 1.4px, transparent 2.2px),
-    radial-gradient(circle at 12px 55px, #fff 1.8px, transparent 2.7px);
-  background-size: 67px 81px, 101px 111px, 137px 123px;
+    radial-gradient(circle at 7px 13px, var(--snow-color) 1px, transparent 1.8px),
+    radial-gradient(circle at 29px 21px, var(--snow-color) 1.4px, transparent 2.2px),
+    radial-gradient(circle at 12px 55px, var(--snow-color) 1.8px, transparent 2.7px);
+  background-size: 67px var(--snow-step), 101px var(--snow-step), 137px var(--snow-step);
   background-position: 8px 26px, -10px 52px, 17px 73px;
-  mask-image: linear-gradient(transparent 17%, #000 45%);
-  opacity: .26;
+  opacity: .57;
 }
 
 .stock-card::after {
-  opacity: .47;
+  --snow-color: #181512;
+  opacity: .48;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .action-card::after {
-    animation: card-snow 4.8s linear;
+    animation: card-snow 6s linear infinite;
   }
 
   @keyframes card-snow {
-    from {
-      background-position: -14px -145px, 20px -90px, -6px -178px;
-    }
-    25%, 65% {
-      opacity: .74;
-    }
     to {
-      background-position: 8px 26px, -10px 52px, 17px 73px;
+      transform: translateY(var(--snow-step));
     }
   }
 }
