@@ -4,7 +4,11 @@
 }
 
 body {
-  background: radial-gradient(ellipse at 50% 0, #fffdf8 0, transparent 70%), #f8f3ec;
+  background:
+    radial-gradient(ellipse 470px 420px at calc(50% - 230px) 7%, #f0deca, transparent),
+    radial-gradient(ellipse 420px 510px at calc(50% + 220px) 42%, #dce9e6, transparent),
+    radial-gradient(ellipse 410px 440px at calc(50% - 190px) 78%, #ebded1, transparent),
+    #f8f3ec;
 }
 
 .brand-mark {
@@ -20,6 +24,21 @@ body {
   pointer-events: none;
 }
 
+.hub .intro,
+.action-row {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #ffffffd9;
+  background: linear-gradient(120deg, #ffffffc4, #ffffff53 65%, #fffaf39c);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #6f62551c,
+    0 6px 18px #4c46351a;
+}
+
 .hub .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 29%;
@@ -27,9 +46,21 @@ body {
   gap: 8px;
   margin: 27px 0 15px;
   padding: 25px 22px 23px 26px;
-  border: 1px solid #e8dccc;
   border-radius: 27px;
-  background: radial-gradient(ellipse at right bottom, #efe0cb, transparent 72%), #fffaf2;
+  background:
+    radial-gradient(ellipse at right bottom, #e1bd8e59, transparent 70%),
+    linear-gradient(120deg, #ffffffde, #ffffff62);
+}
+
+.intro > *,
+.action-row > * {
+  position: relative;
+  z-index: 1;
+}
+
+.action-row:hover {
+  border-color: #fff;
+  background: linear-gradient(120deg, #ffffffeb, #ffffff7a 65%, #fffaf3bd);
 }
 
 .intro .new-year-greeting {
@@ -94,7 +125,9 @@ body {
   transform: translateY(-3px);
 }
 
-.action-card::after {
+.action-card::after,
+.hub .intro::after,
+.action-row::after {
   --snow-color: #fff;
   --snow-step: 156px;
   content: "";
@@ -116,9 +149,23 @@ body {
   opacity: .48;
 }
 
+.hub .intro::after,
+.action-row::after {
+  --snow-color: #3f4b45;
+  z-index: 0;
+  background-position: 32px 14px, 9px 48px, 54px 91px;
+  opacity: .30;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .action-card::after {
+  .action-card::after,
+  .hub .intro::after,
+  .action-row::after {
     animation: card-snow 6s linear infinite;
+  }
+
+  .action-row:nth-child(even)::after {
+    animation-delay: -2.5s;
   }
 
   @keyframes card-snow {
@@ -128,9 +175,14 @@ body {
   }
 }
 
-.action-row {
-  border-color: #e9dfd3;
-  background: #fffdf9;
+@media (prefers-reduced-transparency: reduce) {
+  .hub .intro,
+  .action-row,
+  .action-row:hover {
+    background: #fffaf4;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .row-note,
