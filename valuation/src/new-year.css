@@ -1,0 +1,174 @@
+.page {
+  background:
+    repeating-linear-gradient(145deg, transparent 0 160px, #ffffff37 173px, #ffffffae 185px, #ffffff33 203px, transparent 232px 360px),
+    radial-gradient(ellipse 620px 495px at 74% 22%, #9acbc4, transparent 88%),
+    radial-gradient(ellipse 630px 510px at 24% 56%, #ebbaa5, transparent 90%),
+    radial-gradient(ellipse 540px 350px at 65% 88%, #acc9d6, transparent),
+    linear-gradient(158deg, #faf0e3, #ecece4 58%, #f6ede5);
+}
+
+.screen {
+  isolation: isolate;
+  border: 1px solid #ffffffbf;
+  background:
+    radial-gradient(ellipse at top left, #ffffff80, transparent 65%),
+    linear-gradient(135deg, #ffffff61, #ffffff23 65%, #ffffff53);
+  -webkit-backdrop-filter: blur(3px) saturate(145%);
+  backdrop-filter: blur(3px) saturate(145%);
+  box-shadow:
+    inset 0 2px 6px #ffffffe0,
+    inset 0 -7px 13px #ffffff63,
+    0 20px 50px #394b4d29,
+    0 2px 5px #394b4d19;
+}
+
+@supports (backdrop-filter: url("#winter-lens")) {
+  .screen {
+    backdrop-filter: url("#winter-lens") blur(2px) saturate(145%);
+  }
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 5px;
+  pointer-events: none;
+  background: linear-gradient(150deg, #fff 2%, #ffffff35 32%, #ffffff0a 60%, #fff 94%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.screen::after {
+  --snow-step: 184px;
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--snow-step)) 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 9px 12px, #394c47 1px, transparent 1.8px),
+    radial-gradient(circle at 19px 22px, #394c47 1.5px, transparent 2.4px),
+    radial-gradient(circle at 12px 55px, #fff 2px, transparent 3px);
+  background-size: 103px var(--snow-step), 151px var(--snow-step), 189px var(--snow-step);
+  background-position: 8px 26px, -10px 52px, 17px 73px;
+  opacity: .36;
+}
+
+.form-screen {
+  background-color: #ffffff7a;
+}
+
+.form-screen::after {
+  opacity: .15;
+}
+
+.intent-switch,
+.form-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  z-index: 1;
+}
+
+.intent-switch {
+  background: linear-gradient(145deg, #73969624, #ffffff70);
+  box-shadow: inset 0 1px 3px #425a5740, 0 1px 0 #ffffffd9;
+}
+
+.intent-switch button {
+  color: #454c48;
+}
+
+.intent-switch button[aria-pressed="true"] {
+  background: linear-gradient(145deg, #fffffff0, #ffffff85);
+  box-shadow: inset 0 1px 1px #fff, 0 3px 11px #41555325;
+}
+
+.brand {
+  position: relative;
+}
+
+.brand .winter-hat {
+  position: absolute;
+  top: -18px;
+  left: -10px;
+  width: 45px;
+  filter: none;
+  pointer-events: none;
+}
+
+.winter-greeting {
+  display: block;
+  margin-bottom: 9px;
+  color: #792b3d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero h1 span {
+  color: #793547;
+}
+
+.city,
+.hero-eyebrow,
+.hero-copy > p,
+.hero-note,
+.hero-qualification,
+.page-foot {
+  color: #4d514a;
+}
+
+.hero .primary {
+  background: linear-gradient(145deg, #773247, #481e30);
+  box-shadow: inset 0 1px 1px #ffffff45, 0 6px 16px #4c203632;
+}
+
+.hero .primary:hover {
+  background: linear-gradient(145deg, #884057, #55263a);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 12px 11px 20px;
+  }
+
+  .screen {
+    border-radius: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 12.4vw, 54px);
+  }
+}
+
+@media (max-width: 360px) {
+  .intent-switch button {
+    padding-inline: 4px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen::after {
+    animation: winter-snow 7s linear infinite;
+  }
+
+  @keyframes winter-snow {
+    to {
+      transform: translateY(var(--snow-step));
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .screen {
+    background: #fffaf4;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

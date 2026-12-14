@@ -5,10 +5,11 @@
 
 body {
   background:
-    radial-gradient(ellipse 470px 420px at calc(50% - 230px) 7%, #f0deca, transparent),
-    radial-gradient(ellipse 420px 510px at calc(50% + 220px) 42%, #dce9e6, transparent),
-    radial-gradient(ellipse 410px 440px at calc(50% - 190px) 78%, #ebded1, transparent),
-    #f8f3ec;
+    repeating-linear-gradient(145deg, transparent 0 132px, #ffffff42 144px, #ffffffa8 153px, #ffffff33 174px, transparent 203px 303px),
+    radial-gradient(ellipse 510px 470px at calc(50% + 170px) 21%, #94c6bf 0%, transparent 86%),
+    radial-gradient(ellipse 420px 570px at calc(50% - 185px) 57%, #e9b8a2 0%, transparent 86%),
+    radial-gradient(ellipse 460px 330px at calc(50% + 165px) 88%, #aac7d4 0%, transparent 93%),
+    linear-gradient(160deg, #faf1e5, #ecece4 52%, #f6ede5);
 }
 
 .brand-mark {
@@ -29,14 +30,37 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #ffffffd9;
-  background: linear-gradient(120deg, #ffffffc4, #ffffff53 65%, #fffaf39c);
-  -webkit-backdrop-filter: blur(12px) saturate(125%);
-  backdrop-filter: blur(12px) saturate(125%);
+  border: 1px solid #ffffffbf;
+  background: linear-gradient(135deg, #ffffff72, #ffffff17 53%, #ffffff3b);
+  -webkit-backdrop-filter: blur(3px) saturate(145%);
+  backdrop-filter: blur(3px) saturate(145%);
   box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 #6f62551c,
-    0 6px 18px #4c46351a;
+    inset 0 2px 4px #ffffffda,
+    inset 0 -5px 9px #ffffff5c,
+    inset 1px -1px 0 #615d632e,
+    0 9px 18px #394b4d26,
+    0 2px 4px #394b4d14;
+}
+
+@supports (backdrop-filter: url("#winter-lens")) {
+  .hub .intro,
+  .action-row {
+    backdrop-filter: url("#winter-lens") blur(2px) saturate(145%);
+  }
+}
+
+.hub .intro::before,
+.action-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 4px;
+  pointer-events: none;
+  background: linear-gradient(150deg, #fff 2%, #ffffff32 32%, #ffffff0a 55%, #ffffffd9 88%, #fff);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .hub .intro {
@@ -48,8 +72,8 @@ body {
   padding: 25px 22px 23px 26px;
   border-radius: 27px;
   background:
-    radial-gradient(ellipse at right bottom, #e1bd8e59, transparent 70%),
-    linear-gradient(120deg, #ffffffde, #ffffff62);
+    radial-gradient(ellipse at top left, #ffffff7a, transparent 72%),
+    linear-gradient(133deg, #ffffff52, #ffffff24 64%, #e8d3bd26);
 }
 
 .intro > *,
@@ -60,7 +84,7 @@ body {
 
 .action-row:hover {
   border-color: #fff;
-  background: linear-gradient(120deg, #ffffffeb, #ffffff7a 65%, #fffaf3bd);
+  background: linear-gradient(135deg, #ffffff97, #ffffff3b 53%, #ffffff56);
 }
 
 .intro .new-year-greeting {
@@ -187,7 +211,7 @@ body {
 
 .row-note,
 .hours {
-  color: #655e57;
+  color: #524943;
 }
 
 @media (max-width: 600px) {

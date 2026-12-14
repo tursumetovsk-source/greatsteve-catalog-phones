@@ -95,7 +95,10 @@ export default function App() {
   return <div className="page">
     <main className={'screen ' + (screen === 0 ? 'hero' : 'form-screen')}>
       <header className="header">
-        <button type="button" className="brand" onClick={() => setScreen(0)} aria-label="Greatsteve — начало"><img src="/logo-gs.webp" alt="Greatsteve" width="310" height="44"/></button>
+        <button type="button" className="brand" onClick={() => setScreen(0)} aria-label="Greatsteve — начало">
+          <img src="/logo-gs.webp" alt="Greatsteve" width="310" height="44"/>
+          <img className="winter-hat" src="/new-year-hat-2027.webp" alt="" width="144" height="96"/>
+        </button>
         <span className="city"><MapPin size={14}/><span>Алматы</span></span>
         <button type="button" className="menu-button" aria-label="Как проходит оценка" onClick={() => dialogRef.current?.showModal()}><Info size={21}/></button>
       </header>
@@ -105,7 +108,7 @@ export default function App() {
       </div>
 
       {screen === 0 ? <section className="hero-content">
-        <div className="hero-copy"><span className="hero-eyebrow">Онлайн-оценка iPhone</span>
+        <div className="hero-copy"><span className="winter-greeting">С Новым 2027 годом!</span><span className="hero-eyebrow">Онлайн-оценка iPhone</span>
           <h1>{isTradein ? <>Ваш iPhone<br/><span>в счёт нового</span></> : <>iPhone<br/><span>в ломбарде?</span></>}</h1>
           <p>{isTradein ? 'Узнайте, сколько можно зачесть за ваш телефон при обмене' : 'Узнайте ориентир цены и разницу после погашения залога'}</p>
         </div>
