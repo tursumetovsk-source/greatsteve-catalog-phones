@@ -7,6 +7,19 @@ body {
   background: radial-gradient(ellipse at 50% 0, #fffdf8 0, transparent 70%), #f8f3ec;
 }
 
+.brand-mark {
+  position: relative;
+}
+
+.new-year-hat {
+  position: absolute;
+  top: -18px;
+  left: -10px;
+  width: 45px;
+  height: auto;
+  pointer-events: none;
+}
+
 .hub .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 29%;
@@ -65,6 +78,58 @@ body {
 
 .stock-card .telegram-icon {
   fill: #605247;
+}
+
+.action-card .repair-phone,
+.action-card .stock-art {
+  top: 105px;
+  width: 100%;
+  height: calc(100% - 105px);
+  padding: 7px 7px 10px;
+  object-fit: contain;
+  transform: none;
+}
+
+.action-card:hover .repair-phone {
+  transform: translateY(-3px);
+}
+
+.action-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 7px 13px, #fff 1px, transparent 1.8px),
+    radial-gradient(circle at 29px 21px, #fff 1.4px, transparent 2.2px),
+    radial-gradient(circle at 12px 55px, #fff 1.8px, transparent 2.7px);
+  background-size: 67px 81px, 101px 111px, 137px 123px;
+  background-position: 8px 26px, -10px 52px, 17px 73px;
+  mask-image: linear-gradient(transparent 17%, #000 45%);
+  opacity: .26;
+}
+
+.stock-card::after {
+  opacity: .47;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action-card::after {
+    animation: card-snow 4.8s linear;
+  }
+
+  @keyframes card-snow {
+    from {
+      background-position: -14px -145px, 20px -90px, -6px -178px;
+    }
+    25%, 65% {
+      opacity: .74;
+    }
+    to {
+      background-position: 8px 26px, -10px 52px, 17px 73px;
+    }
+  }
 }
 
 .action-row {
