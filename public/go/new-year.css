@@ -1,0 +1,103 @@
+:root {
+  color: #20251f;
+  background: #f8f3ec;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0, #fffdf8 0, transparent 70%), #f8f3ec;
+}
+
+.hub .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  align-items: center;
+  gap: 8px;
+  margin: 27px 0 15px;
+  padding: 25px 22px 23px 26px;
+  border: 1px solid #e8dccc;
+  border-radius: 27px;
+  background: radial-gradient(ellipse at right bottom, #efe0cb, transparent 72%), #fffaf2;
+}
+
+.intro .new-year-greeting {
+  margin-bottom: 10px;
+  color: #852f3e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.intro h1 {
+  margin-bottom: 11px;
+  font-size: 52px;
+  letter-spacing: -.055em;
+}
+
+.intro h1 span {
+  color: #853745;
+}
+
+.intro p {
+  color: #5e6056;
+}
+
+.new-year-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 174px;
+  object-fit: contain;
+}
+
+.repair-card {
+  background: radial-gradient(ellipse at 58% 80%, #42665b, transparent 79%), #162923;
+}
+
+.stock-card {
+  background: radial-gradient(ellipse at 60% 78%, #fff8eb, transparent 80%), #ecdfd2;
+  color: #302821;
+}
+
+.stock-card .card-meta,
+.stock-card .card-arrow {
+  color: #605247;
+}
+
+.stock-card .telegram-icon {
+  fill: #605247;
+}
+
+.action-row {
+  border-color: #e9dfd3;
+  background: #fffdf9;
+}
+
+.row-note,
+.hours {
+  color: #655e57;
+}
+
+@media (max-width: 600px) {
+  .hub .intro {
+    margin: 22px 0 13px;
+    padding: 18px 12px 18px 16px;
+    border-radius: 24px;
+  }
+
+  .intro h1 {
+    font-size: clamp(27px, 8.95vw, 42px);
+  }
+
+  .intro p {
+    font-size: 13px;
+  }
+
+  .intro .new-year-greeting {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  .new-year-art {
+    max-height: 130px;
+  }
+}
