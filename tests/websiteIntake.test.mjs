@@ -21,10 +21,12 @@ function outbox(t) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
   db.exec(readFileSync(new URL('../cloudflare/website-outbox.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../cloudflare/whatsapp-click.sql', import.meta.url), 'utf8'));
   const env = {
     CRM_WEBSITE_SECRET: 'test-secret',
     WEBSITE_OUTBOX_KEY: btoa('x'.repeat(32)),
     WEBSITE_OUTBOX: { prepare: sql => ({
+      run: async () => db.prepare(sql).run(),
       bind(...bindings) {
         const statement = db.prepare(sql);
         return {

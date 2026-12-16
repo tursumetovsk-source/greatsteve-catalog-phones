@@ -19,6 +19,9 @@ export default defineConfig(({mode}) => {
     },
     build: {
       chunkSizeWarningLimit: 1000,
+      rollupOptions: {
+        input: { main: path.resolve(__dirname, 'index.html'), go: path.resolve(__dirname, 'go/index.html') },
+      },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

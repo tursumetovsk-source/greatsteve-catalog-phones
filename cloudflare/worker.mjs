@@ -1,3 +1,4 @@
+import { whatsappClick } from './whatsapp-click.mjs';
 import routes from '../vercel.json' with { type: 'json' };
 import { deliverPendingWebsiteRequests, deliverWebsiteRequest, enqueueWebsiteRequest } from './website-outbox.mjs';
 import { websiteChat } from './website-chat.mjs';
@@ -52,10 +53,14 @@ function notifyWebsiteTelegram(env) {
 
 export default {
   async scheduled(_controller, env) {
-    await deliverPendingWebsiteRequests(env, notifyWebsiteTelegram(env));
+    await Promise.all([
+      deliverPendingWebsiteRequests(env, notifyWebsiteTelegram(env)),
+      env.WEBSITE_OUTBOX.prepare("DELETE FROM whatsapp_click_limits WHERE at <= unixepoch('subsec') * 1000 - 60000").run(),
+    ]);
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/whatsapp-click') return whatsappClick(request, env, url);
     if (url.pathname === '/api/chat') return websiteChat(request, env, url);
     if ((request.method === 'GET' || request.method === 'HEAD') && retiredGalaxyZ.test(url.pathname)) {
       return new Response(request.method === 'HEAD' ? null : retiredGalaxyZPage, {

@@ -95,8 +95,31 @@ function trackedUrl(raw: string) {
   return url.href;
 }
 
+let clickVisitor: string | undefined;
+
+function reportWhatsAppClick(placement: string, { source, campaign }: Attribution) {
+  try {
+    if (!clickVisitor) {
+      const key = 'greatsteve-whatsapp-visitor';
+      try { clickVisitor = sessionStorage.getItem(key) || undefined; } catch { /* Use an in-memory ID. */ }
+      if (!clickVisitor || !/^[A-Za-z0-9_-]{8,64}$/.test(clickVisitor)) {
+        clickVisitor = crypto.randomUUID();
+        try { sessionStorage.setItem(key, clickVisitor); } catch { /* Use an in-memory ID. */ }
+      }
+    }
+    const body = JSON.stringify({ visitor: clickVisitor, page: window.location.pathname, placement, source,
+      campaign: campaign || '' });
+    try {
+      if (navigator.sendBeacon?.('/api/whatsapp-click', new Blob([body], { type: 'application/json' }))) return;
+    } catch { /* Fall back to fetch. */ }
+    void fetch('/api/whatsapp-click', { method: 'POST', body, keepalive: true,
+      headers: { 'Content-Type': 'application/json' } }).catch(() => {});
+  } catch { /* Analytics must never delay opening WhatsApp. */ }
+}
+
 function trackContact(channel: 'whatsapp' | 'phone' | 'telegram', placement: string, intent?: string) {
   const a = attribution || captureAttribution();
+  if (channel === 'whatsapp') reportWhatsAppClick(placement, a);
   const params = {
     channel, placement, page_path: window.location.pathname,
     intent: ['purchase', 'sell_device', 'tradein'].includes(intent || '') ? intent :
