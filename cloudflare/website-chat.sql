@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS website_chat_usage (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  day INTEGER NOT NULL,
+  calls INTEGER NOT NULL
+);

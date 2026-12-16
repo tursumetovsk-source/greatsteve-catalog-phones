@@ -250,6 +250,10 @@ export function prerenderSeo(): Plugin {
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(route => `  <url><loc>${SITE}${route.path}</loc>${route.lastmod ? `<lastmod>${route.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap, 'utf-8');
       fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt(), 'utf-8');
+      fs.mkdirSync(path.join(outDir, 'api'), { recursive: true });
+      fs.writeFileSync(path.join(outDir, 'api', 'chat-catalog.json'), JSON.stringify(allModels.map(model => ({
+        slug: model.slug, name: model.name, repairs: model.repairs, customerPartOnly: Boolean(model.customerPartOnly),
+      }))), 'utf-8');
       // eslint-disable-next-line no-console
       console.log(`[prerender-seo] сгенерировано ${routes.length} статичных HTML-роутов`);
     },

@@ -122,7 +122,7 @@ function trackContact(channel: 'whatsapp' | 'phone' | 'telegram', placement: str
 }
 
 export function trackFormDelivery(result: { ok?: boolean; note?: string }) {
-  // The form also opens WhatsApp. Only a confirmed server delivery is a lead.
+  // Count only submissions the website has successfully stored.
   if (result.ok !== true || result.note) return;
   const w = window as TrackingWindow;
   const a = attribution || captureAttribution();

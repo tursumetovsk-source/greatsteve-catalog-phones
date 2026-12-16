@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, CheckCircle2, Phone, MapPin, Clock, ChevronDown } from 'lucide-react';
 import { openWhatsApp, trackFormDelivery } from '../lib/contactTracking';
@@ -21,7 +21,9 @@ export default function RequestForm() {
   const [open, setOpen]       = useState(false);
   const [loading, setLoading] = useState(false);
   const [done, setDone]       = useState(false);
+  const [error, setError]     = useState('');
   const [waMessage, setWaMessage] = useState('');
+  const submission = useRef<{ fields: string; id: string } | null>(null);
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let v = e.target.value;
@@ -31,19 +33,19 @@ export default function RequestForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Требуем 11 цифр: код страны 7 + 10 цифр номера
+    if (loading) return;
     const digits = phone.replace(/\D/g, '');
-    if (digits.length < 11) return;
+    if (!/^7\d{10}$/.test(digits)) {
+      setError('Укажите номер телефона в формате +7 (___) ___ __ __.');
+      return;
+    }
     setLoading(true);
-
-    const text = [
-      '📱 *Новая заявка с сайта Greatsteve*',
-      name   ? `👤 Имя: ${name}`     : null,
-      `📞 Телефон: ${phone}`,
-      device ? `🔧 Устройство: ${device}` : null,
-    ].filter(Boolean).join('\n');
-
-    // Open during the submit gesture so browsers do not block the new tab.
+    setError('');
+    const fields = { phone: '+' + digits, name: name.trim(), device };
+    const serialized = JSON.stringify(fields);
+    if (submission.current?.fields !== serialized) {
+      submission.current = { fields: serialized, id: crypto.randomUUID() };
+    }
     const waText = [
       'Здравствуйте, оставляю заявку с сайта.',
       name   ? `Имя: ${name}`         : null,
@@ -51,20 +53,22 @@ export default function RequestForm() {
       device ? `Устройство: ${device}` : null,
     ].filter(Boolean).join('\n');
     setWaMessage(waText);
-    openWhatsApp(waText, 'request_form');
-
-    // Telegram
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ id: submission.current.id, ...fields }),
       });
-      if (response.ok) trackFormDelivery(await response.json());
-    } catch (_) { /* если апи нет — просто игнорируем */ }
-
-    setLoading(false);
-    setDone(true);
+      const result = await response.json();
+      if (!response.ok || result.ok !== true || result.note) throw new Error('Request not delivered');
+      submission.current = null;
+      setDone(true);
+      trackFormDelivery(result);
+    } catch {
+      setError('Не удалось отправить заявку. Попробуйте ещё раз или напишите в WhatsApp.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -161,9 +165,9 @@ export default function RequestForm() {
                       <CheckCircle2 className="w-8 h-8 text-green-400" strokeWidth={1.5} />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-white mb-2">Продолжите в WhatsApp</h3>
+                      <h3 className="text-2xl font-bold text-white mb-2">Заявка принята</h3>
                       <p className="text-white/50 text-sm leading-relaxed">
-                        Нажмите «Отправить» в WhatsApp,<br />чтобы передать нам сообщение.
+                        Мы свяжемся с вами по указанному номеру.
                       </p>
                     </div>
                     <button
@@ -198,6 +202,7 @@ export default function RequestForm() {
                       <label className="text-xs font-medium text-white/40 ml-1 uppercase tracking-wider">Ваше имя</label>
                       <input
                         type="text"
+                        maxLength={120}
                         value={name}
                         onChange={e => setName(e.target.value)}
                         placeholder="Как к вам обращаться?"
@@ -259,6 +264,13 @@ export default function RequestForm() {
                     </div>
 
                     {/* Кнопка */}
+                    {error && <p role="alert" className="text-sm text-white">{error}</p>}
+                    {error && waMessage && (
+                      <button type="button" onClick={() => openWhatsApp(waMessage, 'request_form')}
+                        className="self-start text-sm text-white underline underline-offset-4">
+                        Написать в WhatsApp
+                      </button>
+                    )}
                     <button
                       type="submit"
                       disabled={loading}

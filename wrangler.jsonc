@@ -3,6 +3,18 @@
   "account_id": "a95001186136eb4b20abb3b2b51770c9",
   "main": "cloudflare/worker.mjs",
   "compatibility_date": "2026-10-29",
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "WEBSITE_CHAT_LIMIT", "namespace_id": "261211", "simple": { "limit": 12, "period": 60 } }
+  ],
+  "d1_databases": [
+    {
+      "binding": "WEBSITE_OUTBOX",
+      "database_name": "greatsteve-website-outbox",
+      "database_id": "02f00595-50ad-4427-a183-4fedf09ea61d"
+    }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

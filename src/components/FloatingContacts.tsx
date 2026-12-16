@@ -1,4 +1,8 @@
+import { lazy, Suspense, useRef, useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
+
+const WebsiteChat = lazy(() => import('./WebsiteChat'));
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -13,6 +17,10 @@ const TelegramIcon = ({ className }: { className?: string }) => (
 );
 
 export default function FloatingContacts() {
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatLoaded, setChatLoaded] = useState(false);
+  const chatButton = useRef<HTMLButtonElement>(null);
+
   return (
     <div className="fixed bottom-4 right-4 flex flex-row gap-3 md:bottom-6 md:right-6 md:flex-col md:gap-4 z-[100]">
       <motion.a 
@@ -41,6 +49,22 @@ export default function FloatingContacts() {
       >
         <WhatsAppIcon className="w-7 h-7" />
       </motion.a>
+      <button
+        ref={chatButton}
+        type="button"
+        aria-label="Открыть чат GreatSteve"
+        aria-haspopup="dialog"
+        aria-expanded={chatOpen}
+        className="grid h-14 w-14 place-items-center rounded-full bg-[#0066df] text-white shadow-xl hover:bg-[#0057c2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071e3]"
+        onClick={() => { setChatLoaded(true); setChatOpen(true); }}
+      >
+        <MessageCircle className="h-7 w-7" aria-hidden="true" />
+      </button>
+      {chatLoaded && (
+        <Suspense fallback={null}>
+          <WebsiteChat open={chatOpen} onClose={() => { setChatOpen(false); chatButton.current?.focus(); }} />
+        </Suspense>
+      )}
     </div>
   );
 }

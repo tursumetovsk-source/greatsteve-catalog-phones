@@ -1,4 +1,6 @@
 import routes from '../vercel.json' with { type: 'json' };
+import { deliverPendingWebsiteRequests, deliverWebsiteRequest, enqueueWebsiteRequest } from './website-outbox.mjs';
+import { websiteChat } from './website-chat.mjs';
 
 const retiredGalaxyZ = /^\/remont\/samsung-z-(?:flip-[3-6]|fold-[56])\/?$/;
 const retiredGalaxyZPage = `<!doctype html>
@@ -32,9 +34,29 @@ p{margin:0 0 28px;color:#525252}
 </body>
 </html>`;
 
+function sendTelegram(env, text, markdown = false) {
+  return fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, ...(markdown && { parse_mode: 'Markdown' }) }),
+    signal: AbortSignal.timeout(5000),
+  });
+}
+
+function notifyWebsiteTelegram(env) {
+  return async ({ body, name }) => {
+    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+    await sendTelegram(env, [body, name && `Имя: ${name}`].filter(Boolean).join('\n')).catch(() => {});
+  };
+}
+
 export default {
-  async fetch(request, env) {
+  async scheduled(_controller, env) {
+    await deliverPendingWebsiteRequests(env, notifyWebsiteTelegram(env));
+  },
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/chat') return websiteChat(request, env, url);
     if ((request.method === 'GET' || request.method === 'HEAD') && retiredGalaxyZ.test(url.pathname)) {
       return new Response(request.method === 'HEAD' ? null : retiredGalaxyZPage, {
         status: 410,
@@ -46,16 +68,34 @@ export default {
       let body;
       try { body = await request.json(); }
       catch { return Response.json({ error: 'no text' }, { status: 400 }); }
-      if (!body.text) return Response.json({ error: 'no text' }, { status: 400 });
-      if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-        return Response.json({ ok: true, note: 'telegram not configured' });
+      const telegramConfigured = env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID;
+      if (typeof body?.text === 'string' && body.text.trim()) {
+        if (!telegramConfigured) return Response.json({ ok: true, note: 'telegram not configured' });
+        const response = await sendTelegram(env, body.text, true);
+        return Response.json(await response.json());
       }
-      const response = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: body.text, parse_mode: 'Markdown' }),
-      });
-      return Response.json(await response.json());
+      if (request.headers.get('Origin') !== url.origin) return Response.json({ ok: false }, { status: 403 });
+      const { id, phone, name = '', device = '', question = '' } = body || {};
+      if (typeof id !== 'string' || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id) ||
+          typeof phone !== 'string' || !/^\+7\d{10}$/.test(phone) ||
+          typeof name !== 'string' || name.length > 120 || typeof device !== 'string' || device.length > 80 ||
+          typeof question !== 'string' || question.length > 1900) {
+        return Response.json({ ok: false }, { status: 400 });
+      }
+      if (question && !(await env.WEBSITE_CHAT_LIMIT.limit({ key: 'contact:' + (request.headers.get('CF-Connecting-IP') || 'unknown') })).success) {
+        return Response.json({ ok: false }, { status: 429 });
+      }
+      const message = [question ? 'Вопрос из чата сайта GreatSteve' : 'Заявка на ремонт с сайта GreatSteve',
+        `Телефон: ${phone}`, device && `Устройство: ${device}`, question.trim()]
+        .filter(Boolean).join('\n');
+      try {
+        await enqueueWebsiteRequest(env, { id, contact: phone, name: name.trim(), body: message });
+      } catch {
+        console.error('Website request could not be saved');
+        return Response.json({ ok: false }, { status: 503 });
+      }
+      ctx.waitUntil(deliverWebsiteRequest(env, id, notifyWebsiteTelegram(env)));
+      return Response.json({ ok: true }, { status: 202 });
     }
     for (const route of routes.routes) {
       if (route.headers?.Location && new RegExp(`^${route.src}$`).test(url.pathname)) {
