@@ -48,6 +48,9 @@ export async function whatsappClick(request, env, url) {
       redirect: 'error',
     });
     if (crm.status === 200) return Response.json({ accepted: 1 });
-  } catch { /* The WhatsApp link still works. */ }
+    console.warn('WhatsApp click CRM status:', crm.status);
+  } catch (error) {
+    console.warn('WhatsApp click CRM connection failed:', error.name);
+  }
   return new Response(null, { status: 502 });
 }
