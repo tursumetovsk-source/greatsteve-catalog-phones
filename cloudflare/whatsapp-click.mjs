@@ -45,7 +45,7 @@ export async function whatsappClick(request, env, url) {
       headers: { Authorization: 'Bearer ' + env.CRM_WEBSITE_SECRET, 'Content-Type': 'application/json' },
       body: JSON.stringify({ visitor, page, placement, source, campaign }),
       signal: AbortSignal.timeout(5000),
-      redirect: 'error',
+      redirect: 'manual',
     });
     if (crm.status === 200) return Response.json({ accepted: 1 });
     console.warn('WhatsApp click CRM status:', crm.status);
