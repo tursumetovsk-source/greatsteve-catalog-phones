@@ -50,7 +50,7 @@ test('website accepts during an outage, reschedules and keeps the ID when a CRM 
   t.mock.method(globalThis, 'fetch', async (url, request) => {
     const entry = JSON.parse(request.body);
     posted.push(entry);
-    assert.equal(url, 'https://crm.greatsteve.kz/webhooks/website');
+    assert.equal(url, 'https://chat.greatsteve.kz/webhooks/website');
     assert.equal(request.headers.Authorization, 'Bearer test-secret');
     assert.deepEqual(entry, {
       id: payload.id, contact: payload.phone, name: payload.name,

@@ -31,7 +31,7 @@ test('site click requires the site origin, forwards only analytics fields and al
   assert.equal(crm.mock.callCount(), 11);
 
   const [target, request] = crm.mock.calls[0].arguments;
-  assert.equal(target, 'https://crm.greatsteve.kz/webhooks/site-click');
+  assert.equal(target, 'https://chat.greatsteve.kz/webhooks/site-click');
   assert.equal(request.headers.Authorization, 'Bearer fixture-website-key');
   assert.equal(request.redirect, 'manual');
   assert.deepEqual(JSON.parse(request.body), payload);

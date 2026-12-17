@@ -40,7 +40,7 @@ export async function whatsappClick(request, env, url) {
   }
 
   try {
-    const crm = await fetch('https://crm.greatsteve.kz/webhooks/site-click', {
+    const crm = await fetch('https://chat.greatsteve.kz/webhooks/site-click', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + env.CRM_WEBSITE_SECRET, 'Content-Type': 'application/json' },
       body: JSON.stringify({ visitor, page, placement, source, campaign }),

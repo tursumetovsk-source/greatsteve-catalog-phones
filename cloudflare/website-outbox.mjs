@@ -29,7 +29,7 @@ async function postWebsiteRequest(env, id, payload) {
     key, encrypted.subarray(12),
   );
   const request = JSON.parse(decoder.decode(plaintext));
-  const response = await fetch('https://crm.greatsteve.kz/webhooks/website', {
+  const response = await fetch('https://chat.greatsteve.kz/webhooks/website', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + env.CRM_WEBSITE_SECRET, 'Content-Type': 'application/json' },
     body: JSON.stringify({ id, ...request }),

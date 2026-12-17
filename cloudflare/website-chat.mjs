@@ -86,7 +86,7 @@ async function stockReply(env, questions, lang) {
     clarify: kk ? 'Қай модельді бірінші тексерейін?' : 'Какую модель проверить первой?',
   };
   try {
-    const response = await fetch('https://crm.greatsteve.kz/webhooks/website-stock', {
+    const response = await fetch('https://chat.greatsteve.kz/webhooks/website-stock', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + env.CRM_WEBSITE_SECRET, 'Content-Type': 'application/json' },
       body: JSON.stringify({ questions: questions.map(removePersonal) }),

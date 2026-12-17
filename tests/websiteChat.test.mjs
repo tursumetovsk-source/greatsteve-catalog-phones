@@ -37,7 +37,7 @@ test('unpublished repair prices and customer-supplied parts are sent to a manage
 
 test('chat displays only verified company Telegram links and keeps repair-part questions out of phone stock', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async (endpoint, options) => {
-    assert.equal(endpoint, 'https://crm.greatsteve.kz/webhooks/website-stock');
+    assert.equal(endpoint, 'https://chat.greatsteve.kz/webhooks/website-stock');
     assert.equal(options.headers.Authorization, 'Bearer site-secret');
     assert.equal(options.redirect, 'manual');
     return Response.json({ status: 'available', offers: [
